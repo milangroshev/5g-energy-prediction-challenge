@@ -10,7 +10,7 @@ The original challenge asked participants to estimate consumption across operati
 
 1. Open [Huawei NETOP Team's 5G Network Energy Consumption dataset](https://huggingface.co/datasets/netop/5G-Network-Energy-Consumption).
 2. Sign in to Hugging Face and complete the dataset's access form. Review the terms shown on the page.
-3. In [Files](https://huggingface.co/datasets/netop/5G-Network-Energy-Consumption/tree/main), download the three CSV files below. Place them in a local `data/` folder next to this README. The supplied `.gitignore` keeps the local data out of your Git commits.
+3. In [Files](https://huggingface.co/datasets/netop/5G-Network-Energy-Consumption/tree/main), download the three CSV files below. Place them in a local `data/` folder next to this README. Use `.gitignore` to keep the local data out of your Git commits.
 
 | File | What it contains | Keys |
 | --- | --- | --- |
