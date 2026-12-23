@@ -36,6 +36,3 @@ Huawei describes the release as eight days of normalized measurements from more 
 ## Sources
 
 - [ITU AI for Good challenge overview](https://aiforgood.itu.int/event/ai-ml-for-5g-energy-consumption-modelling/)
-- [Archived Zindi challenge statement and evaluation rules](https://zindi.world/competitions/aiml-for-5g-energy-consumption-modelling)
-- [Huawei NETOP Team dataset and data dictionary](https://huggingface.co/datasets/netop/5G-Network-Energy-Consumption)
-- [TabArena's dataset provenance notes](https://huggingface.co/datasets/TabArena/BeyondArena/blob/main/5g_energy_consumption/019db4c5-d45f-7c07-80c9-bdd75ea01338/dataset_metadata.dataset-mold-v1.json)
