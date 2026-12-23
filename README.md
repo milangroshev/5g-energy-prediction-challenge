@@ -1,8 +1,22 @@
 # 5G Base Station Energy Prediction
 
-Build a regression model that estimates hourly energy use at a mobile-network base station. The deployment question is whether a model trained on existing stations can also make reliable estimates for stations it has never seen.
+An assignment adapted from the 2023 ITU AI/ML for 5G-Energy Consumption Modelling challenge. The supplied data are synthetic. You can run the starter code locally with Python 3.10 or later using the standard library.
 
-This student assignment is inspired by the 2023 ITU AI/ML for 5G-Energy Consumption Modelling challenge. It uses synthetic data and a classroom evaluation protocol. You can run it locally with Python 3.10 or later. No account or third-party package is needed for the starter code.
+## Problem description
+
+A mobile-network operator needs to estimate how much energy a 5G base station will use under a given operating condition. Hourly energy use depends on the radio hardware, antenna count, channel bandwidth, configured transmit power, traffic load, and the time the radio spends in energy-saving modes. An accurate model can help the operator compare deployment configurations and identify opportunities for saving energy.
+
+Build a regression model that uses those inputs to estimate **the total energy consumed by one base station over one hour, in kWh**. Assume that the traffic load and sleep fraction for the hour are supplied as inputs.
+
+### Original challenge objectives
+
+1. **Estimate energy use under different operating conditions.** Learn how equipment, radio settings, traffic, and energy-saving features affect consumption.
+2. **Generalize to new equipment.** Given measurements from existing products, estimate energy use for a base-station product absent from training.
+3. **Generalize to new settings.** Estimate energy use at a transmit-power setting or other configuration absent from training. For example, an operator could ask for an estimate at 45 dBm after measuring stations at 43 and 46 dBm.
+
+### How this assignment tests generalization
+
+The supplied evaluation set covers later hours for known stations and later hours for eight stations held out of training. This tests transfer across station IDs. A held-out station can share a radio type or configuration with training stations. To investigate the original challenge's configuration objective, you can separately hold out a bandwidth or transmit-power value within `data/train.csv` and report the resulting error as an additional experiment. Explain whether stations in that experiment overlap between training and validation.
 
 ## Quick start
 
@@ -43,7 +57,7 @@ The baseline predicts the median hourly energy use in the training set for every
 | `energy_kwh` | Total energy used during the hour, in kWh. This is the prediction target |
 | `evaluation_group` | `known_station` or `unseen_station`. Present only in the evaluation file |
 
-The measurements were generated for this exercise. They represent plausible relationships among load, hardware, and sleep mode, with noise and differences among stations. Use the results to compare models within the exercise.
+The original competition used base-station inventory, hourly cell counters, and hourly energy measurements. The two CSVs above provide a simplified, synthetic station-level dataset. The records represent plausible relationships among load, hardware, and sleep mode, with noise and differences among stations. Use the results to compare models within the exercise.
 
 ## What to submit
 
@@ -59,6 +73,10 @@ python3 evaluate.py data/evaluation.csv predictions.csv
 
 For each group, WAPE is 100 × the sum of absolute errors divided by the sum of observed energy. The overall score applies this formula across all rows.
 
-## Source
+The original final leaderboard used a weighted relative-error score that emphasized new equipment and configurations. Here the scorer reports WAPE separately for the known and unseen station groups, so you can see how your model transfers to new sites.
 
-[ITU AI for Good event overview](https://aiforgood.itu.int/event/ai-ml-for-5g-energy-consumption-modelling/)
+## Sources
+
+- [ITU AI for Good event overview](https://aiforgood.itu.int/event/ai-ml-for-5g-energy-consumption-modelling/)
+- [Original competition brief and evaluation rules on Zindi](https://zindi.world/competitions/aiml-for-5g-energy-consumption-modelling)
+- [Original competition data description on Zindi](https://zindi.world/competitions/aiml-for-5g-energy-consumption-modelling/data)
