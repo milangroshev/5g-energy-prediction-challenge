@@ -1,7 +1,5 @@
 # 5G Base Station Energy Prediction
 
-An assignment adapted from the 2023 ITU AI/ML for 5G-Energy Consumption Modelling challenge. The supplied data are synthetic. You can run the starter code locally with Python 3.10 or later using the standard library.
-
 ## Problem description
 
 A mobile-network operator needs to estimate how much energy a 5G base station will use under a given operating condition. Hourly energy use depends on the radio hardware, antenna count, channel bandwidth, configured transmit power, traffic load, and the time the radio spends in energy-saving modes. An accurate model can help the operator compare deployment configurations and identify opportunities for saving energy.
