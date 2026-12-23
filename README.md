@@ -18,7 +18,7 @@ The original challenge asked participants to estimate consumption across operati
 | `CLstat.csv` | Hourly measurements of load and energy-saving activity for individual cells | `Time`, `BS`, `CellName` |
 | `ECstat.csv` | Hourly base-station energy observations. Predict the `Energy` field on its published scale | `Time`, `BS` |
 
-Huawei describes the release as eight days of normalized measurements from more than 1,000 radio units across 12 products. TabArena identifies the Huawei publication as a release of the measurements used in the competition. The original contest is closed, and this exercise uses your own reproducible evaluation splits. The Huawei data card lists the three measurement tables above. The exact competition test split and scoring weights have not been verified for this release.
+Huawei describes the release as eight days of normalized measurements from more than 1,000 radio units across 12 products. 
 
 ## Build and evaluate your model
 
